@@ -57,3 +57,15 @@ def test_title_edge_cases(raws):
 
 def test_verbatim(raws):
     assert verbatim_errors(raws, body_stream(REPO_ROOT / "editions/2025/report.pdf")) == []
+
+
+def test_line_end_hyphens_and_dashes_join_without_space(raws):
+    t = by_title(raws)
+    assert "2.5-gigapixel Andromeda" in t["Building a Flagship Observatory and Telescope"].text
+    assert "M-25-34/NSTM-2," in "".join(r.text for r in raws)
+    assert "“Build–Innovate–Grow”" in "".join(r.text for r in raws)
+    # Spaced dashes in the middle of a line keep their spaces.
+    assert "Space Force Station – Kennedy Space Center" in t["Celebrating a Record Year for Space Launches"].text
+    import re
+    for r in raws:
+        assert not re.search(r"\w[-–—‑] \w", r.text), (r.title, re.search(r"\S*\w[-–—‑] \w\S*", r.text).group(0))

@@ -147,7 +147,7 @@ A one-time step per edition. After it runs and Jon has reviewed the result, the 
   - pull quotes
   - the "Highlights" heading
 
-  Keep the report's punctuation. The report has no hyphenation at line ends, so hyphens are never removed. Superscripts (6.5pt, as in "21st") attach to the word before them.
+  Keep the report's punctuation. The report never breaks an ordinary word across lines, so hyphens are never removed. It does break about 40 compound words and dashes at a line end (“first-” / “ever”, “days—” / “for”): those join the next word with no space and keep their mark (“first-ever”). A dash standing alone (“Station – Kennedy”) keeps its spaces. Superscripts (6.5pt, as in "21st") attach to the word before them.
 - **Font rules** (measured with pdfplumber):
 
   | Element | Font and size |
@@ -170,7 +170,7 @@ A one-time step per edition. After it runs and Jon has reviewed the result, the 
   | Photo (page) | Highlight | Confidence |
   |---|---|---|
   | p8, AI Action Plan signing | Unveiling America’s AI Action Plan | sure (caption) |
-  | p9, no caption (supercomputer) | Building AI Supercomputers | guess |
+  | p9, “The National Science Foundation Leadership-Class Computing Facility at the Texas Advanced Computing Center (TACC).” | Building AI Supercomputers | guess (no highlight names TACC; closest topic) |
   | p14, Pennsylvania Energy and Innovation Summit | Incentivizing AI Infrastructure Buildout | caption names it |
   | p22, First Lady at Camp Lejeune | Launching Fostering the Future Together | likely |
   | p29, nuclear executive orders signing | Enabling a Nuclear Renaissance | guess (several nuclear EOs signed that day) |

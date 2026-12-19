@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Quantum Technology",
+  "subsection": "Advanced Quantum Applications",
+  "title": "Enabling Deep-Space Communication",
+  "text": "NASA demonstrated a real-time optical communications receiver for deep space missions including cislunar, Mars, and beyond. Optical communications use infrared light rather than radio waves to encode and transmit information to and from Earth, and will enable missions to transfer 10 to 100 times more data back to Earth. The receiver is built on quantum single-nanowire single photon detectors. The system successfully performed in space-to-ground field demonstrations over a range of downlink modulation and coding schemes, achieving Technology Readiness Level 6. It will be deployed in the Optical Artemis II Orion (O2O) ground station transceivers.",
+  "photo": null,
+  "top_ten_rank": null
+}

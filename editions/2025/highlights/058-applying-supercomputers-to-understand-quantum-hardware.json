@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Quantum Technology",
+  "subsection": "Quantum Computing",
+  "title": "Applying Supercomputers to Understand Quantum Hardware",
+  "text": "Researchers used existing advanced computing infrastructure at DOE’s National Energy Research Scientific Computing Center (NERSC) to perform an unprecedented simulation of a quantum microchip, a key step toward improving next-generation quantum hardware. Modeling quantum chips allows researchers to understand their function and performance before fabrication, ensuring they work as intended and identifying potential issues early. The simulation used over 7,000 NVIDIA GPUs on the Perlmutter supercomputer at NERSC—almost its full capacity—for 24 hours to capture the structure and function of a multi-layered chip measuring just 10 millimeters square and 0.3 millimeters thick, with etchings just one micron wide.",
+  "photo": null,
+  "top_ten_rank": null
+}

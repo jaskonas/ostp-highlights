@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "Federal AI Adoption",
+  "title": "Leveraging AI for Cyber Defense",
+  "text": "In 2025, DARPA, ARPA-H, and the White House organized the Final Competition of the Artificial Intelligence Cyber Challenge (AIxCC), a two-year initiative that brought together the best and brightest in AI and cybersecurity to safeguard the software critical to all Americans. AIxCC competitors designed novel AI systems to advance the security of critical software underlying everything from financial systems to public utilities, with cumulative prizes totaling $29.5 million to teams with the best systems. In the Final Competition at DEFCON in August 2025, competitors discovered 86% of synthetic vulnerabilities and patched 68% of those identified, including a team from the Georgia Institute of Technology that patched a real-world bug in SQLite3, a popular open-source database programming library. To advance AI adoption in cyber defense, all seven finalist teams released their AI systems as open-source tools for the broader research and cybersecurity communities.",
+  "photo": null,
+  "top_ten_rank": null
+}

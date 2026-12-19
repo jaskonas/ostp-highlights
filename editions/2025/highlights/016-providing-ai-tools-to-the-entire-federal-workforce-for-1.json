@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "Federal AI Adoption",
+  "title": "Providing AI Tools to the Entire Federal Workforce for $1",
+  "text": "The General Services Administration (GSA) has taken bold actions to make best-in-class AI technology available to the Federal government. In April 2025, GSA launched its OneGov strategy to secure discounted rates on IT tools by treating the government as one customer. Through OneGov, GSA has negotiated agreements with leading American AI companies to provide advanced AI models to the entire Federal workforce for $1 or less, including a year of access to OpenAI’s ChatGPT Enterprise and Anthropic’s Claude for $1 per agency, Google’s Gemini for $0.47 per agency, xAI’s Grok for $0.42 per agency, and Microsoft 365 Copilot at no-cost under a new agreement with Microsoft. To capitalize on these discounts, OMB launched a Federal AI Adoption Sprint that directed every Cabinet and major agency to acquire and deploy two AI models for at least two AI use cases, building the policy, process, and acquisition pathways for agencies to rapidly onboard new AI capabilities. Concurrently, GSA launched FedRAMP 20x, a cybersecurity authorization pilot program to accelerate Federal use approval for cloud-based AI solutions. FedRAMP 20x provides a standardized, reusable approach to security assessment and authorization, reducing approval times from months to weeks and eliminating backlog in FedRAMP authorization.",
+  "photo": null,
+  "top_ten_rank": null
+}

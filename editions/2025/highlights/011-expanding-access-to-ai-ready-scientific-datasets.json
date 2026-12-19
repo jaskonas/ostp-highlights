@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "AI R&D and AI for Science",
+  "title": "Expanding Access to AI-Ready Scientific Datasets",
+  "text": "In response to the AI Action Plan and the Evidence Act signed during President Trump’s first term, DOE and NSF advanced major efforts to expand access to AI-ready scientific datasets. In September 2025, DOE updated its 2025 Open Data Plan, which commits to publishing DOE’s extensive data assets, including over 3,700 on Data.gov, in machine-readable formats with appropriate metadata. This will empower data-driven decisions across the DOE’s vital energy, science, and security missions and make data assets more accessible for the wider AI research community. The Plan is reinforced by the DOE’s FY25-28 Enterprise Data Strategy, released in July 2025, which sets department-wide goals to coordinate data governance, modernize data infrastructure, and promote the use of DOE data to develop and apply AI tools for scientific discovery. On August 28, 2025, NSF launched the Integrated Data Systems and Services program, which will build out national-scale data systems that allow researchers across the country to access, use, and share scientific data to accelerate AI innovation and reproducible scientific discovery. On the same day, NSF selected ten datasets for integration into the National AI Research Resource (NAIRR) pilot. The datasets cover a range of domains, including lidar-based terrain mapping, microbiome data, and software supply chain graphs, which will train innovative AI models targeted at specific national challenges.",
+  "photo": null,
+  "top_ten_rank": null
+}

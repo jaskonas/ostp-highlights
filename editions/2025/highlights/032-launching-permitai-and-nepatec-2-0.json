@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "AI Infrastructure",
+  "title": "Launching PermitAI and NEPATEC 2.0",
+  "text": "In August 2025, DOE’s Pacific Northwest National Laboratory publicly released NEPATEC 2.0 through its PermitAI project, converting decades of scattered NEPA records into an AI-ready resource. The dataset consolidates more than 120,000 NEPA documents associated with 60,000 projects across over 60 Federal agencies—records that were previously siloed and stored in formats unsuitable for modern data processing. Using AI, the documents were enriched with metadata aligned with CEQ’s NEPA and Permitting Technology Data Standard, enabling the development of AI tools that support faster, more consistent permitting. PermitAI is also beta-testing an AI tool to summarize public comments responding to environmental regulations and Requests for Information, saving weeks of manual review time. To date, six Federal agencies have signed agreements with DOE to use PermitAI to accelerate permitting for critical infrastructure projects without compromising review quality.",
+  "photo": null,
+  "top_ten_rank": null
+}

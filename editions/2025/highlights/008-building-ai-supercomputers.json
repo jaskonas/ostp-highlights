@@ -1,0 +1,12 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "AI R&D and AI for Science",
+  "title": "Building AI Supercomputers",
+  "text": "The Trump Administration has secured unprecedented industry commitments to advance AI supercomputer projects at the DOE National Laboratories, which will deliver world-class AI capabilities for DOE researchers, dramatically decrease the time it takes researchers to move from idea to discovery, and drive progress in fields ranging from healthcare research to materials. DOE operates the three fastest exascale supercomputers in the world, El Capitan at Lawrence Livermore National Laboratory (LLNL), Frontier at Oak Ridge National Laboratory (ORNL), and Aurora at Argonne National Laboratory (ANL). On October 28, 2025, DOE announced landmark public-private partnerships to build two next-generation AI supercomputing systems at ANL, including Solstice, which will be the largest AI supercomputer in the DOE lab’s complex. Additional world-class AI supercomputers announced in 2025 include Berkeley Laboratory’s NERSC-10 (a.k.a. Dounda), which will provide almost ten times the performance of the center’s current flagship computer, the National Nuclear Security Administration (NNSA) Los Alamos National Laboratory’s Mission and Vision, and ORNL’s Discovery and Lux. Enabled by the Trump Administration’s commonsense approach to computing partnerships, featuring unprecedented private investments and a competitive procurement process, new AI supercomputer deployments are set to start in early 2026 and tackle the nation’s most complex scientific challenges.",
+  "photo": {
+    "file": "photos/building-ai-supercomputers.jpg",
+    "caption": "The National Science Foundation Leadership-Class Computing Facility at the Texas Advanced Computing Center (TACC)."
+  },
+  "top_ten_rank": null
+}

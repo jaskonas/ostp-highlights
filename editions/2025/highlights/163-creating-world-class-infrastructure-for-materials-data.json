@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Advanced Manufacturing and Materials",
+  "subsection": "Advanced Materials",
+  "title": "Creating World-Class Infrastructure for Materials Data",
+  "text": "The Administration continues to prioritize the expansion of Federal materials databases, recognizing them as the bedrock of modern AI-driven science. The Department of Energy’s (DOE) Materials Project, a premier open-access resource, has been instrumental in the past two years, serving as the foundational dataset for the Google DeepMind GNoME AI model which successfully predicted 2.2 million new crystal structures. Simultaneously, the multi-agency Materials Data Facility (MDF), supported by NIST, DOE, and NSF, operates as a critical, scalable data backbone for the U.S. research ecosystem, uniquely bridging the gap between massive experimental output and next-generation AI. Unlike standard repositories, MDF specializes in the automated capture and delivery of multi-terabyte to petabyte-scale datasets, ranging from raw beamline data at DOE user facilities (enabling 50x faster analysis) to the 400 TB OMol25 electronic structures dataset hosted in partnership with Meta, Argonne, NIST, and LBNL. By converting these diverse, distributed resources into “AI-ready” formats, MDF provides the essential high-fidelity training fuel required for Scientific Foundation Models. With deep integration into Genesis-aligned efforts like ISAAC, CascAIde, and the Model Consortium, MDF not only aggregates the data necessary for autonomous discovery but actively democratizes it, empowering agents and researchers alike to accelerate American leadership in materials design and catalysis. These facilities, backed by tens of millions in Federal investment, have fundamentally altered the pace of research, reducing the timeline for materials discovery from decades to mere months.",
+  "photo": null,
+  "top_ten_rank": null
+}

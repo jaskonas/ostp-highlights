@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Artificial Intelligence",
+  "subsection": "AI R&D and AI for Science",
+  "title": "Advancing the Open-Source AI Ecosystem",
+  "text": "On August 14, 2025, the National Science Foundation (NSF) announced a public-private investment that provides $152 million, over half of which comes from industry, to create a fully open suite of advanced AI models specifically designed to support the U.S. scientific community. The initiative, which involves sharing not just model weights but training data and other artifacts, will enable America’s researchers to accelerate breakthroughs across materials science, biology, energy, and more. These investments, combined with support from the NSF’s National AI Research Resource Pilot and the DOE-maintained Oak Ridge Leadership Computing have has since produced a series of high-performance, fully-open source AI models including Olmo 3. A robust ecosystem of domestic open-source AI models provides American innovators and small businesses secure, trusted AI systems for sector-specific use cases, removing the need to retrain their own models from scratch.",
+  "photo": null,
+  "top_ten_rank": null
+}

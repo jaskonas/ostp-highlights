@@ -1,0 +1,9 @@
+{
+  "year": 2025,
+  "chapter": "Nuclear Technologies",
+  "subsection": "Nuclear Fusion",
+  "title": "The First Interactive, AI-Enabled Digital Twin of a Fusion Facility",
+  "text": "On October 28, 2025, NVIDIA and General Atomics announced the world’s first high-fidelity, AI-enabled digital twin of a fusion facility with interactive performance, developed for the DIII-D National Fusion Facility, a DOE Office of Science user facility. This groundbreaking project uses NVIDIA’s accelerated computing and AI platforms and General Atomics’ high-fidelity plasma physics models to help researchers tackle one of science’s toughest problems: making fusion energy work on Earth. This interactive framework allows scientists to visualize reactor performance, adjust operating parameters, and explore control strategies dynamically, marking a major step toward intelligent, data-driven fusion research and the advancement of fusion energy solutions. Traditionally, simulating plasma behavior takes weeks on even the fastest supercomputers. The system integrates General Atomics’ high-fidelity plasma physics models to simulate and predict plasma behavior in real time using AI surrogate models trained on decades of real-world data. By moving from weeks-long simulations to near-real-time, interactive answers in seconds, the digital twin acts as a true “fusion accelerator”—a platform to rapidly test new ideas, optimize reactor designs and put commercial fusion energy on a faster track.",
+  "photo": null,
+  "top_ten_rank": null
+}

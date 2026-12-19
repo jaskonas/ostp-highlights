@@ -6,11 +6,16 @@ margin, highlight titles are bold run-ins at the left margin, body text is Instr
 """
 from __future__ import annotations
 
+import argparse
+import sys
+from collections import Counter
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import pdfplumber
+
+from .model import REPO_ROOT, Edition, Highlight, Photo, load_edition, slugify, write_highlights
 
 LEFT_MARGIN = 72.0
 HEADER_BOTTOM = 60.0   # running header sits above this
@@ -65,15 +70,32 @@ def _touching(prev: dict | None, w: dict) -> bool:
     return -0.5 <= gap < 0.8 and abs(w["bottom"] - prev["bottom"]) < 6
 
 
+LINE_END_JOINERS = ("-", "–", "—", "‑")
+
+
+def _same_line(prev: dict, w: dict) -> bool:
+    return w["x0"] >= prev["x1"] - 0.5 and abs(w["bottom"] - prev["bottom"]) < 6
+
+
+def _hyphen_break(prev: dict | None, w: dict) -> bool:
+    """True when prev ends a line with a hyphen or dash attached to a word ("first-" / "ever").
+
+    The report never hyphenates ordinary words at line ends, so these are compound words and dashes
+    that keep their mark and lose the line break. A dash standing alone keeps its spaces.
+    """
+    return (prev is not None and len(prev["text"]) > 1 and prev["text"].endswith(LINE_END_JOINERS)
+            and not _same_line(prev, w))
+
+
 class _Joiner:
-    """Join words with a space unless they touch on the page."""
+    """Join words with a space unless they touch on the page or a line ends on a hyphen."""
 
     def __init__(self):
         self.parts: list[str] = []
         self.prev: dict | None = None
 
     def add(self, w: dict) -> None:
-        if self.parts and not _touching(self.prev, w):
+        if self.parts and not _touching(self.prev, w) and not _hyphen_break(self.prev, w):
             self.parts.append(" ")
         self.parts.append(w["text"])
         self.prev = w
@@ -190,3 +212,152 @@ def verbatim_errors(raws: list[RawHighlight], stream: str) -> list[str]:
         if not any(normalize(r.title + sep + r.text) in stream for sep in (". ", ".", ": ", ":", " ")):
             errors.append(f"p{r.page} {r.title!r}: title and text are not a verbatim run of the report")
     return errors
+
+
+# --- Photos ---------------------------------------------------------------------------------
+
+MIN_PHOTO_WIDTH = 1000
+
+
+@dataclass
+class PageImage:
+    page: int
+    data: bytes
+    width: int
+    height: int
+    caption: str
+
+
+def _is_jpeg(img: dict) -> bool:
+    return any(str(name).strip("/'").endswith("DCTDecode") for name, _ in img["stream"].get_filters())
+
+
+def read_photos(pdf_path: Path) -> list[PageImage]:
+    """The report's photographs (large JPEG images), with the italic caption printed on their page."""
+    photos = []
+    with pdfplumber.open(pdf_path) as pdf:
+        for pn, page in enumerate(pdf.pages, 1):
+            images = [im for im in page.images if im["srcsize"][0] >= MIN_PHOTO_WIDTH and _is_jpeg(im)]
+            if not images:
+                continue
+            caption = _Joiner()
+            for w in page.extract_words(extra_attrs=["fontname", "size"], use_text_flow=True):
+                if _font(w) == CAPTION:
+                    caption.add(w)
+            for im in images:
+                width, height = im["srcsize"]
+                photos.append(PageImage(pn, im["stream"].get_rawdata(), int(width), int(height),
+                                        normalize(caption.text())))
+    return photos
+
+
+# --- Assembly, review and command -------------------------------------------------------------
+
+def _photo_targets(edition: Edition, highlights: list[Highlight],
+                   photos: list[PageImage]) -> list[tuple[PageImage, Highlight]]:
+    by_title = {h.title: h for h in highlights}
+    pairs = []
+    for p in photos:
+        title = edition.photo_matches.get(p.page)
+        if title is None:
+            continue
+        if title not in by_title:
+            raise ValueError(f"photo_matches page {p.page}: no highlight titled {title!r}")
+        pairs.append((p, by_title[title]))
+    return pairs
+
+
+def assemble(edition: Edition, raws: list[RawHighlight], photos: list[PageImage]) -> list[Highlight]:
+    highlights: list[Highlight] = []
+    used: set[str] = set()
+    for order, r in enumerate(raws, 1):
+        base = slugify(r.title)
+        slug, n = base, 2
+        while slug in used:
+            slug, n = f"{base}-{n}", n + 1
+        used.add(slug)
+        highlights.append(Highlight(edition.year, r.chapter, r.subsection, r.title, r.text,
+                                    None, None, order, slug))
+    missing = set(edition.photo_matches.values()) - {h.title for h in highlights}
+    if missing:
+        raise ValueError(f"photo_matches names highlights not in the report: {sorted(missing)}")
+    photo_of = {h.slug: Photo(f"photos/{h.slug}.jpg", p.caption)
+                for p, h in _photo_targets(edition, highlights, photos)}
+    return [Highlight(h.year, h.chapter, h.subsection, h.title, h.text, photo_of.get(h.slug),
+                      h.top_ten_rank, h.order, h.slug) for h in highlights]
+
+
+def _cell(s: str) -> str:
+    return s.replace("|", "\\|")
+
+
+def write_review(edition: Edition, raws: list[RawHighlight], highlights: list[Highlight],
+                 photos: list[PageImage]) -> Path:
+    lines = [f"# Extraction review — {edition.year}", "",
+             f"Generated by `python -m ostp_highlights.extract {edition.year}` from `{edition.pdf}`. "
+             "Re-running with `--force` overwrites this file and the highlight JSON.", "",
+             f"## Counts ({len(highlights)} highlights)", "",
+             "| Chapter | Subsection | Highlights |", "|---|---|---:|"]
+    pairs = Counter((h.chapter, h.subsection) for h in highlights)
+    for (chapter, sub), n in pairs.items():
+        lines.append(f"| {_cell(chapter)} | {_cell(sub)} | {n} |")
+    lines += ["", "| Chapter | Highlights |", "|---|---:|"]
+    for chapter, n in Counter(h.chapter for h in highlights).items():
+        lines.append(f"| {_cell(chapter)} | {n} |")
+    lines += ["", "## Photo matches", "",
+              "Each photo is attached to the highlight named for its page in `edition.json` "
+              "(`photo_matches`). Check that each pairing is right.", "",
+              "| Page | Caption | Highlight |", "|---:|---|---|"]
+    matched = {p.page: h for p, h in _photo_targets(edition, highlights, photos)}
+    for p in photos:
+        h = matched.get(p.page)
+        lines.append(f"| {p.page} | {_cell(p.caption) or '*(no caption)*'} | "
+                     f"{_cell(h.title) if h else '**not matched**'} |")
+    lines += ["", "## Possible sub-items", "",
+              "Bold run-in titles that may be part of the highlight before them rather than "
+              "highlights of their own. `colon`: the title ends with a colon and introduces a list. "
+              "`sentence_case`: the title is in sentence case, unlike the others.", "",
+              "| Page | Title | Flag |", "|---:|---|---|"]
+    flagged = [r for r in raws if r.flags]
+    for r in flagged:
+        lines.append(f"| {r.page} | {_cell(r.title)} | {', '.join(sorted(r.flags))} |")
+    if not flagged:
+        lines.append("| | *(none)* | |")
+    path = edition.root / "review.md"
+    path.write_text("\n".join(lines) + "\n", "utf-8")
+    return path
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m ostp_highlights.extract",
+                                 description="Extract one edition's highlights from its report PDF.")
+    ap.add_argument("year", type=int)
+    ap.add_argument("--editions-dir", type=Path, default=REPO_ROOT / "editions")
+    ap.add_argument("--force", action="store_true", help="overwrite existing highlight files")
+    args = ap.parse_args(argv)
+
+    edition = load_edition(args.editions_dir / str(args.year))
+    folder = edition.root / "highlights"
+    existing = sorted(folder.glob("*.json")) if folder.is_dir() else []
+    if existing and not args.force:
+        print(f"refusing to overwrite {len(existing)} highlight files; re-run with --force", file=sys.stderr)
+        return 1
+
+    pdf = edition.root / edition.pdf
+    raws = read_highlights(pdf)
+    photos = read_photos(pdf)
+    highlights = assemble(edition, raws, photos)
+
+    for f in existing:
+        f.unlink()
+    write_highlights(edition, highlights)
+    (edition.root / "photos").mkdir(exist_ok=True)
+    for p, h in _photo_targets(edition, highlights, photos):
+        (edition.root / f"photos/{h.slug}.jpg").write_bytes(p.data)
+    review = write_review(edition, raws, highlights, photos)
+    print(f"wrote {len(highlights)} highlights, {len(photos)} photos and {review.relative_to(edition.root.parent)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
