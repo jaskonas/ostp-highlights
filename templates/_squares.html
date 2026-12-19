@@ -14,9 +14,9 @@
 <div class="histo">
 {% for chapter, items in groups %}
 <section class="col" aria-label="{{ chapter.name }}: {{ items|length }} highlights">
-<div class="count" aria-hidden="true">{{ items|length }}</div>
+{% if not mini %}<div class="count" aria-hidden="true">{{ items|length }}</div>{% endif %}
 <div class="stack">{% for h in items %}{{ square(h, chapter, root, mini, current) }}{% endfor %}</div>
-<h3 class="clabel">{{ chapter.name }}</h3>
+{% if not mini %}<h3 class="clabel">{{ chapter.name }}</h3>{% endif %}
 </section>
 {% endfor %}
 </div>

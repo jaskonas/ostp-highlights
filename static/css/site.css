@@ -104,3 +104,46 @@ img{max-width:100%}
   .stat{border-left:none;padding-left:0;display:flex;align-items:baseline;gap:8px}
   .stat strong{display:inline;font-size:30px}
 }
+
+/* ---------- highlight page ---------- */
+.hp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding-top:40px}
+.hl .kick{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kick .sw{width:16px;height:16px}
+.ht{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.15;margin:0;max-width:700px}
+.toptag{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 0;display:inline-block;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0}
+.hfig{margin:26px 0 0;max-width:700px}
+.hfig img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.hfig figcaption{font-family:var(--sans);font-size:12.5px;line-height:1.45;color:var(--slate);margin-top:8px}
+.body{font-size:19px;line-height:1.6;max-width:680px;margin:24px 0 0}
+.body + .body{margin-top:14px}
+.pn{display:flex;justify-content:space-between;gap:24px;max-width:700px;margin-top:34px;padding-top:14px;border-top:1px solid var(--linen);font-family:var(--sans);font-size:13px;line-height:1.4;color:var(--navy)}
+.pn > div{max-width:46%}
+.pn-next{text-align:right;margin-left:auto}
+.pn-k{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:3px}
+.pn a{text-decoration:none}
+.pn a:hover{text-decoration:underline}
+.pn-prev a::before{content:"← "}
+.pn-next a::after{content:" →"}
+.hp-side{padding-top:4px}
+.sidek{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin:0 0 10px}
+.sidenote{font-family:var(--sans);font-size:12px;color:var(--slate);line-height:1.45;margin:10px 0 0}
+.sideback{font-family:var(--sans);font-size:12px;margin:10px 0 0}
+.sideback a{color:var(--navy)}
+
+/* mini histogram ("Where it sits"): same markup as the main page, at 7px */
+.histo-wrap.mini{container-type:normal;container-name:none}
+.mini .histo{flex-direction:row;align-items:flex-end;gap:4px;border:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.mini .col{display:block;width:31px;padding:0;border:none}
+.mini .stack{display:flex;flex-wrap:wrap-reverse;gap:1px;width:31px;margin:0}
+.mini .sq{width:7px;height:7px;border-width:.5px}
+.mini .sq.hatch::before{background:repeating-linear-gradient(45deg,var(--c) 0 1.2px,transparent 1.2px 2.8px)}
+.mini .sq.dot::before{background:radial-gradient(circle,var(--c) .9px,transparent 1.1px) 0 0/3px 3px}
+.mini .sq:hover,.mini .sq:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+.mini .sq.cur{outline:2px solid var(--ink);outline-offset:1.5px;z-index:2}
+.mini .rk{display:none}
+
+@media (max-width: 1167px){
+  .hp{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:24px}
+  .ht{font-size:30px}
+  .body{font-size:18px}
+}

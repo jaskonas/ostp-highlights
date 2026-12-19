@@ -1,8 +1,31 @@
 {% extends "base.html" %}
+{% from "_squares.html" import squares %}
 {% block title %}{{ h.title }}{% endblock %}
 {% block content %}
-<article class="hl">
-  <h1 class="hl-t">{{ h.title }}</h1>
-  {% for p in h.text|paragraphs %}<p class="body">{{ p }}</p>{% endfor %}
-</article>
+<div class="hp">
+  <article class="hl">
+    <p class="kick"><span class="sw c-{{ chapter.color }} {{ chapter.pattern }}" aria-hidden="true"></span>{{ h.year }} · {{ h.chapter }} · {{ h.subsection }}</p>
+    <h1 class="ht">{{ h.title }}</h1>
+    {% if h.top_ten_rank %}<p class="toptag">Top Ten · No. {{ h.top_ten_rank }}</p>{% endif %}
+    {% if h.photo %}
+    <figure class="hfig">
+      <img src="{{ root }}img/full/{{ h.slug }}.jpg" alt="{{ h.title }}">
+      {% if h.photo.caption %}<figcaption>{{ h.photo.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    {% for p in h.text|paragraphs %}
+    <p class="body">{{ p }}</p>
+    {% endfor %}
+    <nav class="pn" aria-label="Previous and next highlights">
+      <div class="pn-prev">{% if prev_h %}<span class="pn-k">Previous</span><a rel="prev" href="{{ root }}highlights/{{ prev_h.slug }}/">{{ prev_h.title }}</a>{% endif %}</div>
+      <div class="pn-next">{% if next_h %}<span class="pn-k">Next</span><a rel="next" href="{{ root }}highlights/{{ next_h.slug }}/">{{ next_h.title }}</a>{% endif %}</div>
+    </nav>
+  </article>
+  <aside class="hp-side" aria-labelledby="side-h">
+    <h2 class="sidek" id="side-h">Where it sits</h2>
+    {{ squares(groups, root, mini=True, current=h.slug) }}
+    <p class="sidenote">All {{ highlights|length }} highlights, by chapter in report order; this one is outlined. Each square links to its highlight.</p>
+    <p class="sideback"><a href="{{ root }}">See all highlights</a></p>
+  </aside>
+</div>
 {% endblock %}
