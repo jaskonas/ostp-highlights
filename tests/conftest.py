@@ -34,7 +34,7 @@ def make_edition(tmp_path):
         (root / "edition.json").write_text(json.dumps(MIN_EDITION), "utf-8")
         (root / "report.pdf").write_bytes(b"%PDF-1.4 placeholder\n")
         for i, h in enumerate(highlights, 1):
-            slug = slugify(h.get("title", f"untitled-{i}"))
+            slug = slugify(str(h.get("title", f"untitled-{i}")))
             (root / "highlights" / f"{i:03d}-{slug}.json").write_text(
                 json.dumps(h, ensure_ascii=False, indent=2), "utf-8")
         return load_edition(root)

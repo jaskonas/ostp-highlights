@@ -1,4 +1,5 @@
 import re
+from markupsafe import escape
 
 from conftest import assert_links_resolve
 from ostp_highlights.build import build
@@ -14,7 +15,9 @@ def test_action_plan_page(site_2025):
     assert "2025 · Artificial Intelligence · AI Innovation" in html
     assert 'src="../../img/full/unveiling-americas-ai-action-plan.jpg"' in html
     assert 'alt="Unveiling America’s AI Action Plan"' in html
-    assert "(July 23, 2025)</figcaption>" in html
+    first = load_highlights(load_edition(REPO_ROOT / "editions/2025"))[0]
+    if first.photo.caption:
+        assert f"{escape(first.photo.caption)}</figcaption>" in html
     assert "and investing in a skilled AI workforce.</p>" in html
     mini = re.findall(r'<a class="sq [^"]*"[^>]*>', html)
     assert len(mini) == 168

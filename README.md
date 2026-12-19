@@ -38,7 +38,13 @@ The build checks every highlight file first. If anything is wrong it lists every
 file, writes nothing, and leaves the last good `site/2025/` in place. It also reminds you how many
 Top Ten ranks are set (`Top Ten: 0 of 10 ranks set`).
 
-All links are relative, so `site/2025/` works from any folder or web path, as is.
+All links are relative, so `site/2025/` works on any web server and under any path, as is. Preview it
+through a server as above: opened straight from disk (`file://`), links to a page's folder show a
+folder listing instead of the page.
+
+`--out <folder>` builds somewhere else. The build only ever replaces a folder it made itself (each build
+holds a `.ostp-highlights-build` marker). It refuses a non-empty folder it didn't make, and it refuses
+the project, the editions and your home folder.
 
 ## Tests
 
@@ -94,7 +100,13 @@ as `012-some-title 2.json`, the build stops and names it. Compare it with the or
 The extractor reads `editions/<year>/report.pdf` and writes:
 - `highlights/*.json`
 - `photos/*.jpg`, the report's photos, attached using the `photo_matches` table in `edition.json`
-- `review.md`, which lists the counts, the photo matches, and possible sub-items to check
+- `review.md`, which starts with a "Check these" list:
+  - short or empty texts
+  - highlights it couldn't place under a heading
+  - headings that disagree with the report's table of contents
+  - photos it didn't attach
+
+  Then it lists the counts, the photo matches, and possible sub-items.
 
 It finds headings, titles, text and captions by the fonts the report uses (see the spec, section 6).
 

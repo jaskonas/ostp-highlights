@@ -9,9 +9,11 @@ from ostp_highlights.extract import normalize
 from ostp_highlights.model import REPO_ROOT
 
 
-def test_top_ten_empty_state(site_2025):
-    html = (site_2025 / "top-ten/index.html").read_text("utf-8")
-    assert "No highlights have been ranked yet." in html
+def test_top_ten_empty_state(make_edition, tmp_path):
+    ed = make_edition([{"year": 2025, "chapter": "Alpha", "subsection": "S", "title": "T", "text": "Text.",
+                        "photo": None, "top_ten_rank": None}])
+    out = build(2025, out_dir=tmp_path / "o", editions_dir=ed.root.parent)
+    assert "No highlights have been ranked yet." in (out / "top-ten/index.html").read_text("utf-8")
 
 def test_top_ten_rows_and_warning(make_edition, tmp_path, capsys):
     rows = [{"year": 2025, "chapter": "Alpha", "subsection": "S", "title": t,

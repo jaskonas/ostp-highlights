@@ -11,6 +11,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from PIL import Image
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 FIELDS = ("year", "chapter", "subsection", "title", "text", "photo", "top_ten_rank")
@@ -89,25 +91,70 @@ def slugify(title: str) -> str:
     return s
 
 
+EDITION_KEYS = ("year", "title", "report_title", "label", "published", "pdf", "pages", "summary",
+                "chapters", "photo_matches")
+
+
 def load_edition(root: Path) -> Edition:
+    """Read edition.json, collecting every problem into one ValidationError."""
     root = Path(root)
-    data = json.loads((root / "edition.json").read_text("utf-8"))
-    chapters = tuple(Chapter(c["name"], c["color"], c["pattern"]) for c in data["chapters"])
-    for c in chapters:
-        if c.color not in COLORS or c.pattern not in PATTERNS:
-            raise ValidationError([f"edition.json: chapter '{c.name}' has unknown color or pattern"])
+    path = root / "edition.json"
+    if not path.is_file():
+        raise ValidationError([f"{root}: no edition.json (is the year right?)"])
+    try:
+        data = json.loads(path.read_text("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        raise ValidationError([f"edition.json: invalid JSON ({e})"])
+    if not isinstance(data, dict):
+        raise ValidationError(["edition.json: must be a JSON object"])
+    errs = [f"edition.json: missing key '{k}'" for k in EDITION_KEYS if k not in data]
+    if errs:
+        raise ValidationError(errs)
+    for key in ("year", "pages"):
+        if isinstance(data[key], bool) or not isinstance(data[key], int):
+            errs.append(f"edition.json: {key} must be a whole number")
+    for key in ("title", "report_title", "label", "published", "pdf", "summary"):
+        if not isinstance(data[key], str):
+            errs.append(f"edition.json: {key} must be text")
+    chapters: list[Chapter] = []
+    if not isinstance(data["chapters"], list) or not data["chapters"]:
+        errs.append("edition.json: chapters must be a non-empty list")
+    else:
+        names, looks = set(), {}
+        for c in data["chapters"]:
+            if not isinstance(c, dict) or not all(isinstance(c.get(k), str) for k in ("name", "color", "pattern")):
+                errs.append("edition.json: each chapter needs text 'name', 'color' and 'pattern'")
+                continue
+            if c["name"] in names:
+                errs.append(f"edition.json: duplicate chapter '{c['name']}'")
+            names.add(c["name"])
+            if c["color"] not in COLORS:
+                errs.append(f"edition.json: chapter '{c['name']}' has unknown color '{c['color']}' "
+                            f"(use {', '.join(COLORS)})")
+            if c["pattern"] not in PATTERNS:
+                errs.append(f"edition.json: chapter '{c['name']}' has unknown pattern '{c['pattern']}' "
+                            f"(use {', '.join(PATTERNS)})")
+            look = (c["color"], c["pattern"])
+            if look in looks:
+                errs.append(f"edition.json: chapters '{looks[look]}' and '{c['name']}' have the same color "
+                            "and pattern, so their squares would look alike")
+            looks.setdefault(look, c["name"])
+            chapters.append(Chapter(c["name"], c["color"], c["pattern"]))
+    matches: dict[int, str] = {}
+    if not isinstance(data["photo_matches"], dict):
+        errs.append("edition.json: photo_matches must be an object of page number to highlight title")
+    else:
+        for k, v in data["photo_matches"].items():
+            if not str(k).isdigit() or not isinstance(v, str):
+                errs.append(f"edition.json: photo_matches key '{k}' must be a page number with a title")
+            else:
+                matches[int(k)] = v
+    if errs:
+        raise ValidationError(errs)
     return Edition(
-        year=int(data["year"]),
-        title=data["title"],
-        report_title=data["report_title"],
-        label=data["label"],
-        published=data["published"],
-        pdf=data["pdf"],
-        pages=int(data["pages"]),
-        summary=data["summary"],
-        chapters=chapters,
-        photo_matches={int(k): v for k, v in data.get("photo_matches", {}).items()},
-        root=root,
+        year=data["year"], title=data["title"], report_title=data["report_title"], label=data["label"],
+        published=data["published"], pdf=data["pdf"], pages=data["pages"], summary=data["summary"],
+        chapters=tuple(chapters), photo_matches=matches, root=root,
     )
 
 
@@ -120,7 +167,9 @@ def _check(name: str, data: object, edition: Edition) -> list[str]:
         return errs
     if data["year"] != edition.year:
         errs.append(f"{name}: year {data['year']!r} does not match edition {edition.year}")
-    if data["chapter"] not in {c.name for c in edition.chapters}:
+    if not isinstance(data["chapter"], str):
+        errs.append(f"{name}: chapter must be text")
+    elif data["chapter"] not in {c.name for c in edition.chapters}:
         errs.append(f"{name}: unknown chapter '{data['chapter']}'")
     for key in ("subsection", "title", "text"):
         if not isinstance(data[key], str) or not data[key].strip():
@@ -132,8 +181,18 @@ def _check(name: str, data: object, edition: Edition) -> list[str]:
     if photo is not None:
         if not isinstance(photo, dict) or set(photo) != {"file", "caption"}:
             errs.append(f"{name}: photo needs 'file' and 'caption'")
+        elif not isinstance(photo["file"], str) or not photo["file"]:
+            errs.append(f"{name}: photo file must be text, like \"photos/name.jpg\"")
+        elif not isinstance(photo["caption"], str):
+            errs.append(f"{name}: photo caption must be text (use \"\" for none)")
         elif not (edition.root / photo["file"]).is_file():
             errs.append(f"{name}: photo file not found: {photo['file']}")
+        else:
+            try:
+                with Image.open(edition.root / photo["file"]) as im:
+                    im.verify()
+            except Exception:
+                errs.append(f"{name}: photo is not a readable image: {photo['file']}")
     return errs
 
 
@@ -162,6 +221,9 @@ def load_highlights(edition: Edition) -> list[Highlight]:
         seen_slugs.setdefault(slug, name)
         try:
             data = json.loads(path.read_text("utf-8"))
+        except UnicodeDecodeError:
+            errors.append(f"{name}: not saved as UTF-8 text; re-save it as UTF-8")
+            continue
         except json.JSONDecodeError as e:
             errors.append(f"{name}: invalid JSON ({e})")
             continue

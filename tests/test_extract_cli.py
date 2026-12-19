@@ -37,6 +37,7 @@ def test_extract_writes_edition(ed_dir):
     assert len(list((ed_dir / "2025/photos").glob("*.jpg"))) == 9
     review = (ed_dir / "2025/review.md").read_text("utf-8")
     assert "Establishing a domestic uranium enrichment capacity" in review and "sentence_case" in review
+    assert "Nothing to check." in review
     assert load_highlights(load_edition(ed_dir / "2025"))  # validates cleanly
 
 def test_refuses_to_overwrite(ed_dir, capsys):
@@ -62,3 +63,34 @@ def test_force_overwrites_in_place_and_removes_stale_files(ed_dir):
     assert os.stat(kept).st_ino == inode          # rewritten in place, not deleted and recreated
     assert not (folder / "999-stale-highlight.json").exists()
     assert len(list(folder.glob("*.json"))) == 168
+
+
+def test_extract_names_a_missing_edition(tmp_path, capsys):
+    assert main(["2026", "--editions-dir", str(tmp_path)]) == 1
+    assert "no edition.json" in capsys.readouterr().err
+
+
+def test_toc_entries_cover_every_heading():
+    from ostp_highlights.extract import read_highlights, toc_entries
+    toc = toc_entries(REPO_ROOT / "editions/2025/report.pdf")
+    assert "6G Innovation" in toc and "AI & Children’s Wellbeing" in toc and "Foreword" in toc
+    raws = read_highlights(REPO_ROOT / "editions/2025/report.pdf")
+    assert {r.chapter for r in raws} | {r.subsection for r in raws} <= set(toc)
+    assert len(toc) == 1 + 8 + 34
+
+
+def test_review_lists_things_to_check(ed_dir):
+    from ostp_highlights.extract import PageImage, RawHighlight, write_review
+    from ostp_highlights.model import Highlight
+    ed = load_edition(ed_dir / "2025")
+    raws = [RawHighlight("Artificial Intelligence", "Ghost Section", "Tiny", "Too short.", 9, frozenset()),
+            RawHighlight("Artificial Intelligence", "", "Homeless", "x" * 200, 10, frozenset())]
+    hs = [Highlight(2025, r.chapter, r.subsection, r.title, r.text, None, None, i, f"h{i}")
+          for i, r in enumerate(raws, 1)]
+    review = write_review(ed, raws, hs, [PageImage(99, b"", 1, 1, "Stray photo.")],
+                          toc=["Foreword", "Artificial Intelligence", "AI Innovation"]).read_text("utf-8")
+    check = review[review.index("## Check these"):]
+    assert "Tiny" in check and "Homeless" in check
+    assert "Ghost Section" in check            # heading missing from the table of contents
+    assert "AI Innovation" in check            # table-of-contents entry with no highlights
+    assert "99" in check and "Stray photo." in check
