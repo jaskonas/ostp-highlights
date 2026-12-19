@@ -107,6 +107,35 @@ Its foreword must stay word for word, because a test checks it against the PDF.
 **iCloud note.** This folder lives in iCloud-synced Documents. If iCloud makes a conflict copy such
 as `012-some-title 2.json`, the build stops and names it. Compare it with the original, then delete one.
 
+## Choosing the Top Ten
+
+```sh
+.venv/bin/python -m ostp_highlights.rank 2025
+```
+
+This opens a full-screen list in the terminal. The first ten are the Top Ten, above a line. The list
+starts with any highlights already ranked, then the candidates in
+`editions/2025/top-ten-candidates.txt` (twenty, in a suggested order, each with a one-line reason).
+
+| Key | Does |
+|---|---|
+| ↑ ↓ (or j k) | move through the list |
+| space | pick up the highlight; ↑ ↓ then carry it; space again puts it down |
+| 1–9, 0 | send the highlight to rank 1–9, or 10 |
+| enter | read its full text |
+| / | add a highlight that isn't listed, by part of its title |
+| s | save: write the ranks into the highlight files, and clear any others |
+| q | quit (it asks first if the Top Ten shown isn't saved) |
+
+Saving changes only the files whose rank changed. Commit them and push to `main` to publish. Without
+the full screen:
+
+```sh
+.venv/bin/python -m ostp_highlights.rank 2025 --show            # print the current Top Ten
+.venv/bin/python -m ostp_highlights.rank 2025 --set 1 6 68 24   # rank by highlight number, in order
+.venv/bin/python -m ostp_highlights.rank 2025 --clear           # remove every rank
+```
+
 ## Extracting a report
 
 ```sh

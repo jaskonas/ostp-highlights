@@ -1,0 +1,32 @@
+# Top Ten candidates for the 2025 edition, in a suggested order. The first ten cover all eight
+# chapters. Written by Claude for Jon to rank; the site never reads this file, only the ranker:
+#
+#     .venv/bin/python -m ostp_highlights.rank 2025
+#
+# One highlight per line, by slug, file name or number. Text after # is a note.
+# Also considered: 079 fusion strategy, 142 Rubin Observatory first images, 048 AI education EO,
+# 016 AI tools for the Federal workforce, 153 largest satellite constellation, 126 Artemis II.
+
+unveiling-americas-ai-action-plan                                               #  1. Artificial Intelligence: the administration's AI strategy: over 90 Federal policy actions, and the source of much of the AI chapter
+launching-the-genesis-mission-to-leverage-ai-for-science                        #  2. Artificial Intelligence: EO 14363: a national effort to use AI to double the productivity of federally funded research
+enabling-a-nuclear-renaissance                                                  #  3. Nuclear Technologies: the May 2025 nuclear executive orders, making expanded nuclear energy national policy
+launching-the-largest-ai-infrastructure-project-in-history                      #  4. Artificial Intelligence: Stargate: $500 billion over four years for up to 20 large AI data centers
+enabling-a-meaningful-and-sustained-presence-on-the-moon                        #  5. Space: commits to a lunar surface landing by 2028 and the first elements of a permanent lunar outpost by 2030
+unlocking-cures-for-pediatric-cancer                                            #  6. Biotechnology & Health: EO 14355: applies AI to childhood cancer and doubles funding for the Childhood Cancer Data Initiative
+delivering-a-brand-new-air-traffic-control-system-to-secure-americas-skies-for  #  7. Advanced Transportation: a prime integrator for a new national air traffic control system, the most significant aviation infrastructure modernization in decades
+restoring-spectrum-auction-authority-and-unleashing-americas-airwaves           #  8. Spectrum and 6G: restores FCC spectrum auction authority and repurposes 800 MHz for commercial use
+expanding-u-s-critical-minerals-processing                                      #  9. Advanced Manufacturing and Materials: $400 million equity stake in MP Materials, with a price floor and offtake for rare earth magnets
+renewing-investment-in-the-national-quantum-centers                             # 10. Quantum Technology: $625 million to renew DOE's five National Quantum Information Science Research Centers
+
+# --- the next ten ---
+
+launching-the-american-ai-exports-program                                       # 11. Artificial Intelligence: EO 14320: exports full-stack American AI technology to allies
+securing-the-largest-foreign-direct-investment-in-american-history              # 12. Artificial Intelligence: TSMC's $100 billion Arizona expansion, $165 billion in all
+accelerating-advanced-reactor-testing                                           # 13. Nuclear Technologies: the Reactor Pilot program: a new path for advanced microreactors to reach testing
+safeguarding-the-u-s-and-the-world-from-dangerous-gain-of-function-research     # 14. Biotechnology & Health: EO 14292: a review of Federal life sciences funding to stop dangerous gain-of-function research
+celebrating-a-record-year-for-space-launches                                    # 15. Space: a record 176 U.S. orbital launches in 2025
+restoring-american-supersonic-leadership                                        # 16. Advanced Transportation: EO directing the FAA to repeal the ban on overland supersonic flight
+building-ai-supercomputers                                                      # 17. Artificial Intelligence: industry commitments for AI supercomputers at the DOE National Laboratories
+streamlining-regulations-for-quicker-drug-approvals                             # 18. Biotechnology & Health: FDA National Priority Vouchers, aiming to cut reviews from 10 to 12 months to 2
+building-a-big-beautiful-golden-dome-to-protect-the-homeland                    # 19. Space: homeland missile defense, with a $24.4 billion start in the One Big Beautiful Bill Act
+advancing-national-uas-leadership                                               # 20. Advanced Transportation: EO 14307: a whole-of-government drone policy

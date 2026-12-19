@@ -244,9 +244,14 @@ def load_highlights(edition: Edition) -> list[Highlight]:
     return sorted(highlights, key=lambda h: h.order)
 
 
-def write_highlights(edition: Edition, highlights: list[Highlight]) -> None:
+def write_highlight(edition: Edition, h: Highlight) -> Path:
     folder = edition.root / "highlights"
     folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{h.order:03d}-{h.slug}.json"
+    path.write_text(json.dumps(h.to_json(), ensure_ascii=False, indent=2) + "\n", "utf-8")
+    return path
+
+
+def write_highlights(edition: Edition, highlights: list[Highlight]) -> None:
     for h in highlights:
-        text = json.dumps(h.to_json(), ensure_ascii=False, indent=2) + "\n"
-        (folder / f"{h.order:03d}-{h.slug}.json").write_text(text, "utf-8")
+        write_highlight(edition, h)
