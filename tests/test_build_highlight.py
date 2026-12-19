@@ -1,4 +1,6 @@
 import re
+from urllib.parse import quote
+
 from markupsafe import escape
 
 from conftest import assert_links_resolve
@@ -75,3 +77,23 @@ def test_highlight_page_has_its_own_link_preview(make_edition, tmp_path):
 def test_other_pages_keep_the_edition_description(site_2025):
     html = (site_2025 / "index.html").read_text("utf-8")
     assert 'og:title' not in html and html.count('name="description"') == 1
+
+
+def test_share_row_links_are_encoded_and_script_free(make_edition, tmp_path):
+    html = _tricky_page(make_edition, tmp_path)
+    page = quote("https://example.org/highlights/highlights/fish-and-chips-return/", safe="")
+    assert f'href="https://x.com/intent/tweet?text={quote(TRICKY, safe="")}&amp;url={page}"' in html
+    assert f'href="https://www.linkedin.com/sharing/share-offsite/?url={page}"' in html
+    assert f'href="https://www.facebook.com/sharer/sharer.php?u={page}"' in html
+    assert html.count('target="_blank" rel="noopener noreferrer"') == 3
+    assert '<button type="button" class="sh-b" data-share hidden>Share…</button>' in html
+    assert ('<button type="button" class="sh-b" data-copy="https://example.org/highlights/highlights/'
+            'fish-and-chips-return/" hidden>Copy link</button>') in html
+    assert '<p class="sh-status" role="status"></p>' in html
+    assert html.index('class="share"') < html.index('class="pn"')
+    assert '<script src="../../static/js/share.js" defer></script>' in html
+
+
+def test_no_page_loads_a_script_from_elsewhere(site_2025):
+    for page in site_2025.rglob("*.html"):
+        assert '<script src="http' not in page.read_text("utf-8"), page

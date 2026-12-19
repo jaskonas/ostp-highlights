@@ -189,3 +189,12 @@ img{max-width:100%}
   .tt-img.none{display:none}
   .tt-t{font-size:19px}
 }
+
+/* ---------- share row (highlight pages) ---------- */
+.share{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;max-width:700px;margin-top:30px;padding-top:12px;border-top:1px solid var(--ink);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sh-k{color:var(--bronze)}
+.sh-b{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--navy);background:none;border:0;border-bottom:1px solid transparent;border-radius:0;padding:0 0 1px;cursor:pointer;text-decoration:none}
+.sh-b:hover,.sh-b:focus-visible{border-bottom-color:var(--navy)}
+.sh-b[hidden]{display:none}
+.sh-status{flex-basis:100%;margin:0;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--slate);overflow-wrap:anywhere}
+.share + .pn{margin-top:22px}

@@ -29,6 +29,15 @@
     {% for p in h.text|paragraphs %}
     <p class="body">{{ p }}</p>
     {% endfor %}
+    <div class="share" data-title="{{ h.title }}" data-text="{{ h.text|first_sentence }}">
+      <span class="sh-k">Share</span>
+      <button type="button" class="sh-b" data-share hidden>Share…</button>
+      <a class="sh-b" aria-label="Share on X (opens in a new tab)" href="https://x.com/intent/tweet?text={{ h.title|urlquote }}&amp;url={{ page_url|urlquote }}" target="_blank" rel="noopener noreferrer">X</a>
+      <a class="sh-b" aria-label="Share on LinkedIn (opens in a new tab)" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page_url|urlquote }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="sh-b" aria-label="Share on Facebook (opens in a new tab)" href="https://www.facebook.com/sharer/sharer.php?u={{ page_url|urlquote }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <button type="button" class="sh-b" data-copy="{{ page_url }}" hidden>Copy link</button>
+      <p class="sh-status" role="status"></p>
+    </div>
     <nav class="pn" aria-label="Previous and next highlights">
       <div class="pn-prev">{% if prev_h %}<span class="pn-k">Previous</span><a rel="prev" href="{{ root }}highlights/{{ prev_h.slug }}/">{{ prev_h.title }}</a>{% endif %}</div>
       <div class="pn-next">{% if next_h %}<span class="pn-k">Next</span><a rel="next" href="{{ root }}highlights/{{ next_h.slug }}/">{{ next_h.title }}</a>{% endif %}</div>
@@ -42,3 +51,4 @@
   </aside>
 </div>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}static/js/share.js" defer></script>{% endblock %}
