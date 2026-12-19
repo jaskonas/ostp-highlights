@@ -62,6 +62,27 @@ stays up; the failed run in the Actions tab lists the problems.
 - A new year: the workflow builds only 2025. Publishing both years means building each into its own
   folder (for example `site/all/2025/` and `site/all/2026/`) and uploading the parent.
 
+## Sharing
+
+Every highlight page is built to be shared on its own.
+
+- **Share row.** Under the text, a row offers X, LinkedIn and Facebook (plain links that open each
+  network's share page in a new tab, with the page's address filled in) and Copy link. On phones and
+  other devices with a share menu, a Share… button opens it. Copy link and Share… come from
+  `static/js/share.js`, a small script on the site itself; nothing is loaded from elsewhere and nothing
+  is tracked. With scripts off those two buttons stay hidden and the three links still work.
+- **Link previews.** Each highlight page carries its own title, first sentence, address and picture in
+  `og:` and `twitter:` tags, so a pasted link shows a card. Other pages keep the edition's summary.
+- **Preview images.** The build draws a 1200×630 picture for every highlight into
+  `img/share/<slug>.jpg` (`ostp_highlights/share_image.py`): the highlight's square, enlarged, with its
+  chapter color and pattern (over the photo, if it has one) and its Top Ten number, beside the chapter,
+  the title and the OSTP wordmark. Long titles shrink to fit.
+- **The address.** Previews need full addresses, so `edition.json` has a `url`: the edition's web
+  address, starting with `https://` and ending with `/`. The build stops if it is missing. A new year
+  must set its own.
+- **After publishing**, a network may keep showing an old card for a while. LinkedIn's Post Inspector
+  and Facebook's Sharing Debugger fetch a page again on request.
+
 ## Tests
 
 ```sh
@@ -132,7 +153,7 @@ It refuses to run if highlight files already exist, so hand edits can't be lost 
 ## Adding a new year
 
 1. Create `editions/<year>/` with an `edition.json` (copy 2025's and change the title, label, date,
-   pages, summary, chapters and `photo_matches`) and the report as `report.pdf`.
+   pages, summary, `url`, chapters and `photo_matches`) and the report as `report.pdf`.
 2. Run `python -m ostp_highlights.extract <year>`. Read `review.md`, and compare a few highlights
    with the PDF. A new report's layout may need the font rules in `ostp_highlights/extract.py` adjusted.
 3. Pick the Top Ten by setting `top_ten_rank` in ten files.
@@ -142,9 +163,9 @@ It refuses to run if highlight files already exist, so hand edits can't be lost 
 
 ```
 editions/<year>/    edition.json, report.pdf, highlights/, photos/, about.html, review.md
-ostp_highlights/    model.py (data + validation), extract.py, images.py, render.py, build.py
+ostp_highlights/    model.py (data + validation), extract.py, images.py, share_image.py, render.py, build.py
 templates/          Jinja2 page templates
-static/             site.css, self-hosted brand fonts, favicon
+static/             site.css, share.js, self-hosted brand fonts, favicon
 tests/              pytest suite
 docs/               design spec, plan, mockups, screenshots
 site/<year>/        build output (not committed)
