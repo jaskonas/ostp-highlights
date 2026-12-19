@@ -1,0 +1,31 @@
+{
+  "year": 2025,
+  "title": "Science & Technology Highlights",
+  "report_title": "Trump Administration Science & Technology Highlights: Year One",
+  "label": "Year One",
+  "published": "January 2026",
+  "pdf": "report.pdf",
+  "pages": 66,
+  "summary": "Wins throughout the national science and technology ecosystem during the first year of the second Trump Administration.",
+  "chapters": [
+    {"name": "Artificial Intelligence", "color": "blue", "pattern": "solid"},
+    {"name": "Quantum Technology", "color": "blue", "pattern": "hatch"},
+    {"name": "Nuclear Technologies", "color": "yellow", "pattern": "solid"},
+    {"name": "Biotechnology & Health", "color": "red", "pattern": "solid"},
+    {"name": "Advanced Transportation", "color": "red", "pattern": "hatch"},
+    {"name": "Space", "color": "blue", "pattern": "dot"},
+    {"name": "Spectrum and 6G", "color": "yellow", "pattern": "hatch"},
+    {"name": "Advanced Manufacturing and Materials", "color": "red", "pattern": "dot"}
+  ],
+  "photo_matches": {
+    "8": "Unveiling America’s AI Action Plan",
+    "9": "Building AI Supercomputers",
+    "14": "Incentivizing AI Infrastructure Buildout",
+    "22": "Launching Fostering the Future Together",
+    "29": "Enabling a Nuclear Renaissance",
+    "36": "Unlocking Cures for Pediatric Cancer",
+    "41": "Setting a Bold, Decade-Long Course for American Leadership in Advanced Air Mobility",
+    "50": "Enabling a Meaningful and Sustained Presence on the Moon",
+    "61": "Advancing Manufacturing Innovation"
+  }
+}
