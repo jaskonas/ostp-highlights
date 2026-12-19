@@ -12,7 +12,8 @@ from .model import REPO_ROOT, Chapter, Edition, Highlight
 
 SHARE_SIZE = (1200, 630)
 TITLE_WIDTH = 596                 # px: the text column runs from x=540 to x=1136
-TITLE_HEIGHT = 320                # px: from y=150 to the footer
+TITLE_TOP, WORDMARK_Y, GAP = 150, 488, 40
+TITLE_HEIGHT = WORDMARK_Y - GAP - TITLE_TOP   # px: the title ends at least GAP above the wordmark
 TITLE_SIZES = range(60, 35, -2)   # px: 60 down to 36
 LINE_HEIGHT = 1.15
 
@@ -47,11 +48,18 @@ def _wrap(title: str, font: ImageFont.FreeTypeFont, width: int) -> list[str] | N
     return lines
 
 
+def _block_height(lines: list[str], font: ImageFont.FreeTypeFont, size: int) -> int:
+    """From the first line's top to the bottom of the last line's descenders."""
+    ascent, descent = font.getmetrics()
+    return (len(lines) - 1) * round(size * LINE_HEIGHT) + ascent + descent
+
+
 def fit_title(title: str, width: int, max_lines: int = 5, max_height: int = TITLE_HEIGHT) -> tuple[int, list[str]]:
     """The largest size (60 down to 36) whose wrap fits the column; else 36 and its wrap."""
     for size in TITLE_SIZES:
-        lines = _wrap(title, _font(SERIF, size), width)
-        if lines and len(lines) <= max_lines and len(lines) * size * LINE_HEIGHT <= max_height:
+        font = _font(SERIF, size)
+        lines = _wrap(title, font, width)
+        if lines and len(lines) <= max_lines and _block_height(lines, font, size) <= max_height:
             return size, lines
     smallest = TITLE_SIZES[-1]
     return smallest, _wrap(title, _font(SERIF, smallest), width) or [title]
@@ -75,12 +83,35 @@ def _pattern(color: str, pattern: str) -> Image.Image:
     return layer
 
 
-def _spaced(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, fill, spacing: float) -> None:
+def _spaced(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, fill, spacing: float,
+            anchor: str = "la") -> None:
     """Text with letter spacing, which Pillow lacks."""
     x, y = xy
     for ch in text:
-        draw.text((x, y), ch, font=font, fill=fill)
+        draw.text((x, y), ch, font=font, fill=fill, anchor=anchor)
         x += font.getlength(ch) + spacing
+
+
+def _spaced_width(text: str, font: ImageFont.FreeTypeFont, spacing: float) -> float:
+    return sum(font.getlength(ch) for ch in text) + spacing * (len(text) - 1)
+
+
+def _fit_line(text: str, path, size: int, min_size: int, spacing: float, width: int):
+    """Letterspaced caps at the largest size (down to min_size) that fits the width, the spacing
+    scaled with the size; past that, whole words are dropped and an ellipsis added."""
+    for s in range(size, min_size - 1, -1):
+        font, sp = _font(path, s), spacing * s / size
+        if _spaced_width(text, font, sp) <= width:
+            return font, sp, text
+    words = text.split()
+    while len(words) > 1 and _spaced_width(" ".join(words) + "…", font, sp) > width:
+        words.pop()
+    return font, sp, " ".join(words).rstrip(",:;·") + "…"
+
+
+def _baseline(path, size: int, top: int) -> int:
+    """The baseline of a line of `size` text whose top is at `top`, so a shrunk line keeps it."""
+    return top + _font(path, size).getmetrics()[0]
 
 
 def _arc(draw: ImageDraw.ImageDraw, x: int, y: int, width: int) -> None:
@@ -109,15 +140,17 @@ def share_image(edition: Edition, h: Highlight, chapter: Chapter) -> Image.Image
         draw.rectangle((SQ_X, SQ_Y, SQ_X + 64, SQ_Y + 64), fill=INK)
         draw.text((SQ_X + 32, SQ_Y + 33), str(h.top_ten_rank), font=_font(SANS, 34), fill=VELLUM, anchor="mm")
 
-    _spaced(draw, (TEXT_X, SQ_Y + 2), h.chapter.upper(), _font(SANS, 22), BRONZE, 3)
+    font, sp, text = _fit_line(h.chapter.upper(), SANS, 22, 16, 3, TITLE_WIDTH)
+    _spaced(draw, (TEXT_X, _baseline(SANS, 22, SQ_Y + 2)), text, font, BRONZE, sp, anchor="ls")
     size, lines = fit_title(h.title, TITLE_WIDTH)
     serif = _font(SERIF, size)
-    y = 150
+    y = TITLE_TOP
     for line in lines:
         draw.text((TEXT_X, y), line, font=serif, fill=INK)
         y += round(size * LINE_HEIGHT)
 
-    _spaced(draw, (TEXT_X, 488), "OFFICE OF SCIENCE AND TECHNOLOGY POLICY", _font(DISPLAY, 20), NAVY, 1.4)
+    _spaced(draw, (TEXT_X, WORDMARK_Y), "OFFICE OF SCIENCE AND TECHNOLOGY POLICY", _font(DISPLAY, 20), NAVY, 1.4)
     _arc(draw, TEXT_X, 516, 330)
-    _spaced(draw, (TEXT_X, 545), f"{edition.title.upper()} · {edition.year}", _font(SANS, 18), SLATE, 2.2)
+    font, sp, text = _fit_line(f"{edition.title.upper()} · {edition.year}", SANS, 18, 14, 2.2, TITLE_WIDTH)
+    _spaced(draw, (TEXT_X, _baseline(SANS, 18, 545)), text, font, SLATE, sp, anchor="ls")
     return img

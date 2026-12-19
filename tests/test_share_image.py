@@ -43,3 +43,39 @@ def test_a_grayscale_photo_builds(make_edition, tmp_path):
     out = build(2025, out_dir=tmp_path / "o", editions_dir=ed.root.parent)
     with Image.open(out / "img/share/grey.jpg") as im:
         assert im.size == SHARE_SIZE and im.mode == "RGB"
+
+
+TEXT_RIGHT = 540 + TITLE_WIDTH   # the text column's right edge
+WORDMARK_Y = 488                 # top of the wordmark line
+VELLUM = (250, 246, 236)
+
+
+def _clear(img, box):
+    """True if the box holds nothing but the vellum background."""
+    colors = img.crop(box).getcolors(1)
+    return colors is not None and colors[0][1] == VELLUM
+
+
+def _cards():
+    ed = load_edition(REPO_ROOT / "editions/2025")
+    ch = {c.name: c for c in ed.chapters}
+    return [(ed, h, ch[h.chapter]) for h in load_highlights(ed)]
+
+
+def test_every_2025_card_keeps_its_text_inside_the_column():
+    spilled, crowded = [], []
+    for ed, h, ch in _cards():
+        img = share_image(ed, h, ch)
+        if not _clear(img, (TEXT_RIGHT + 1, 0, SHARE_SIZE[0], SHARE_SIZE[1])):
+            spilled.append(h.slug)
+        if not _clear(img, (540, WORDMARK_Y - 40, TEXT_RIGHT + 1, WORDMARK_Y)):
+            crowded.append(h.slug)
+    assert not spilled, f"text runs into the right margin: {spilled}"
+    assert not crowded, f"title within 40px of the wordmark: {crowded}"
+
+
+def test_a_long_chapter_and_edition_name_still_fit():
+    ed, h, ch = _cards()[0]
+    img = share_image(replace(ed, title="Trump Administration Science & Technology Highlights: Year One"),
+                      replace(h, chapter="Advanced Manufacturing, Materials and Industrial Biotechnology"), ch)
+    assert _clear(img, (TEXT_RIGHT + 1, 0, SHARE_SIZE[0], SHARE_SIZE[1]))
