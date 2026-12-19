@@ -1,0 +1,24 @@
+{% macro square(h, chapter, root, mini=False, current=None) -%}
+<a class="sq c-{{ chapter.color }} {{ chapter.pattern }}{% if h.photo %} ph{% endif %}{% if current == h.slug %} cur{% endif %}" href="{{ root }}highlights/{{ h.slug }}/" aria-label="{{ h.title }}"{% if current == h.slug %} aria-current="page"{% endif %}{% if h.photo %} style="background-image:url('{{ root }}img/sq/{{ h.slug }}.jpg')"{% endif %}>
+{%- if h.top_ten_rank %}<span class="rk" aria-hidden="true">{{ h.top_ten_rank }}</span>{% endif %}
+{%- if not mini %}<span class="tip" aria-hidden="true">
+{%- if h.photo %}<img class="tipi" src="{{ root }}img/sq/{{ h.slug }}.jpg" alt="" width="64" height="64">{% endif %}
+<span class="tipk">{{ h.subsection }}</span>
+{%- if h.top_ten_rank %}<span class="tiptt">Top Ten · No. {{ h.top_ten_rank }}</span>{% endif %}
+<span class="tipt">{{ h.title }}</span></span>{% endif -%}
+</a>
+{%- endmacro %}
+
+{% macro squares(groups, root, mini=False, current=None) -%}
+<div class="histo-wrap{% if mini %} mini{% endif %}">
+<div class="histo">
+{% for chapter, items in groups %}
+<section class="col" aria-label="{{ chapter.name }}: {{ items|length }} highlights">
+<div class="count" aria-hidden="true">{{ items|length }}</div>
+<div class="stack">{% for h in items %}{{ square(h, chapter, root, mini, current) }}{% endfor %}</div>
+<h3 class="clabel">{{ chapter.name }}</h3>
+</section>
+{% endfor %}
+</div>
+</div>
+{%- endmacro %}

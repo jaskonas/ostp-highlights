@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ h.title }}{% endblock %}
+{% block content %}
+<article class="hl">
+  <h1 class="hl-t">{{ h.title }}</h1>
+  {% for p in h.text|paragraphs %}<p class="body">{{ p }}</p>{% endfor %}
+</article>
+{% endblock %}

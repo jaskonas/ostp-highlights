@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_squares.html" import squares %}
+{% block title %}{{ edition.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="kick">{{ edition.year }} · {{ edition.label }}</p>
+    <h1 class="h1">{{ edition.title }}</h1>
+    <p class="dek">{{ edition.summary }}</p>
+  </div>
+  <p class="stat"><strong>{{ highlights|length }}</strong> highlights in {{ groups|length|number_word }} chapters</p>
+</section>
+<p class="how"><span class="how-hover">Each square is one highlight, grouped by chapter in report order. Hover or tab to a square to read its title; select it to open the highlight.</span><span class="how-touch">Each square is one highlight, grouped by chapter. Tap one to open it.</span></p>
+{{ squares(groups, root) }}
+<section class="legend" aria-labelledby="legend-h">
+  <h2 id="legend-h" class="legend-h">Reading the squares</h2>
+  <ul class="legend-ch">
+  {% for chapter, items in groups %}
+    <li><span class="sw c-{{ chapter.color }} {{ chapter.pattern }}" aria-hidden="true"></span>{{ chapter.name }}</li>
+  {% endfor %}
+  </ul>
+  <ul class="legend-notes">
+    <li><span class="sw c-blue solid ph-demo" aria-hidden="true"></span>A photograph shows through the color when the highlight has one.</li>
+    <li><span class="sw c-yellow solid" aria-hidden="true"><span class="rk">1</span></span>A numbered corner marks a Top Ten highlight.</li>
+  </ul>
+</section>
+{% endblock %}

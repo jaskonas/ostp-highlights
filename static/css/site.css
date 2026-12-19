@@ -1,0 +1,106 @@
+/* OSTP Science & Technology Highlights. Brand: OSTP Brand System v0.1 (Draft/Deliberative).
+   Palette: vellum #FAF6EC, ink #0E1A2B, slate #4B5568, linen #E6DDC6, bronze #8C6A1E,
+   antique gold #C9A55A, navy #1F3A60. Squares use pure primaries at 0.8 (a deliberate departure). */
+
+@font-face{font-family:"Cinzel";src:url(../fonts/cinzel-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(../fonts/public-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(../fonts/public-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --vellum:#FAF6EC;--ink:#0E1A2B;--slate:#4B5568;--linen:#E6DDC6;--bronze:#8C6A1E;--gold:#C9A55A;--navy:#1F3A60;
+  --red:#D52B1E;--yellow:#F2C200;--blue:#1F4E9F;
+  --serif:"Source Serif 4",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--vellum)}
+body{margin:0;background:var(--vellum);color:var(--ink);font-family:var(--serif)}
+a{color:inherit}
+img{max-width:100%}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--vellum);padding:8px 12px;font-family:var(--sans);font-size:13px;z-index:100}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* ---------- site chrome ---------- */
+.site{max-width:1280px;margin:0 auto;padding:0 44px 36px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:22px;border-bottom:1px solid var(--linen)}
+.wm{display:block;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;text-decoration:none;padding-bottom:4px}
+.arc{display:block;width:250px;height:12px;margin-top:6px}
+.nav{display:flex;gap:26px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-bottom:20px;white-space:nowrap}
+.nav a{color:var(--navy);text-decoration:none;padding-bottom:2px}
+.nav a[aria-current="page"]{border-bottom:1px solid var(--navy)}
+.nav a.pdf{border-bottom:1px solid var(--gold)}
+.ftr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:14px;border-top:1px solid var(--linen);font-family:var(--sans);font-size:12px;color:var(--slate)}
+.ftr-wh{font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:end;padding-top:36px}
+.kick{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin:0 0 10px}
+.h1{font-family:var(--display);font-weight:600;font-size:40px;line-height:1.08;letter-spacing:.02em;margin:0;text-transform:uppercase;max-width:640px}
+.dek{font-size:18px;line-height:1.5;font-style:italic;color:var(--slate);margin:14px 0 0;max-width:640px}
+.stat{font-family:var(--sans);font-size:13px;color:var(--slate);line-height:1.5;border-left:1px solid var(--linen);padding-left:18px;margin:0}
+.stat strong{display:block;font-family:var(--display);font-size:44px;font-weight:600;color:var(--ink);line-height:1}
+.how{font-family:var(--sans);font-size:12.5px;color:var(--slate);margin:26px 0 12px}
+.how-touch{display:none}
+@media (hover:none){.how-hover{display:none}.how-touch{display:inline}}
+
+/* ---------- histogram: side-by-side columns, squares fill bottom-up ---------- */
+.histo-wrap{container-type:inline-size;container-name:histo}
+.histo{display:flex;align-items:flex-end;gap:16px}
+.col{display:flex;flex-direction:column;width:121px;flex:none}
+.count{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--slate);margin-bottom:5px}
+.stack{display:flex;flex-wrap:wrap-reverse;gap:3px;width:121px}
+.clabel{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--ink);min-height:40px;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);line-height:1.3}
+
+/* ---------- squares (and legend swatches) ---------- */
+.sq,.sw{width:28px;height:28px;border:1px solid var(--ink);position:relative;display:block;flex:none;background-color:var(--vellum);background-size:cover;background-position:center}
+.sq::before,.sw::before{content:"";position:absolute;inset:0;opacity:.8}
+.c-red{--c:var(--red)}.c-yellow{--c:var(--yellow)}.c-blue{--c:var(--blue)}
+.solid::before{background:var(--c)}
+.hatch::before{background:repeating-linear-gradient(45deg,var(--c) 0 2.6px,transparent 2.6px 6px)}
+.dot::before{background:radial-gradient(circle,var(--c) 2.1px,transparent 2.5px) 0 0/6.5px 6.5px}
+.sq:hover,.sq:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:5}
+.rk{position:absolute;left:0;top:0;z-index:2;width:12px;height:12px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8.5px;line-height:1;color:var(--vellum);background:var(--ink)}
+.tip{display:none;position:absolute;left:34px;bottom:0;width:250px;background:var(--vellum);border:1px solid var(--ink);padding:9px 11px;z-index:10;color:var(--ink);text-align:left}
+.sq:hover .tip,.sq:focus-visible .tip{display:block}
+.col:nth-last-child(-n+3) .tip{left:auto;right:34px}
+.tipi{float:right;width:44px;height:44px;margin:0 0 4px 8px;border:1px solid var(--ink);object-fit:cover}
+.tipk,.tiptt{display:block;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.tiptt{color:var(--bronze);margin-top:2px}
+.tipt{display:block;font-size:15px;line-height:1.3;margin-top:3px;font-family:var(--serif)}
+
+/* ---------- legend ---------- */
+.legend{margin-top:34px;padding-top:16px;border-top:1px solid var(--linen);font-family:var(--sans);font-size:12.5px;color:var(--slate)}
+.legend-h{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.legend ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend .sw{width:18px;height:18px}
+.legend .sw .rk{width:9px;height:9px;font-size:6.5px}
+.legend-notes{margin-top:12px!important}
+.ph-demo{background-image:linear-gradient(135deg,#7d8ca3,#c9b48a)}
+
+/* ---------- below the histogram's minimum width: one block per chapter ---------- */
+@container histo (max-width: 1079px){
+  .histo{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid var(--ink)}
+  .col{width:auto;display:grid;grid-template-columns:1fr auto;grid-template-areas:"label count" "stack stack";align-items:baseline;padding:12px 0 16px;border-bottom:1px solid var(--linen)}
+  .clabel{grid-area:label;margin:0;padding:0;border:none;min-height:0}
+  .count{grid-area:count;margin:0}
+  .stack{grid-area:stack;width:auto;flex-wrap:wrap;margin-top:10px}
+  .tip{display:none!important}
+}
+
+/* ---------- narrow viewports: tighter chrome ---------- */
+@media (max-width: 1167px){
+  .site{padding:0 20px 28px}
+  .hdr{flex-direction:column;align-items:flex-start;gap:12px}
+  .wm{font-size:14px;line-height:1.35}
+  .arc{width:200px}
+  .nav{gap:18px;padding-bottom:14px;font-size:11px;flex-wrap:wrap}
+  .hero{grid-template-columns:1fr;gap:16px;padding-top:24px}
+  .h1{font-size:28px}
+  .dek{font-size:16px}
+  .stat{border-left:none;padding-left:0;display:flex;align-items:baseline;gap:8px}
+  .stat strong{display:inline;font-size:30px}
+}

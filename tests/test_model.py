@@ -59,3 +59,12 @@ def test_duplicate_rank_and_all_errors_collected(make_edition):
         load_highlights(ed)
     assert len(e.value.errors) == 2
     assert any("duplicate top_ten_rank 3" in m for m in e.value.errors)
+
+
+def test_sync_conflict_copy_is_named_in_the_error(make_edition):
+    ed = make_edition([GOOD])
+    src = ed.root / "highlights" / "001-first-thing.json"
+    (ed.root / "highlights" / "001-first-thing 2.json").write_bytes(src.read_bytes())
+    with pytest.raises(ValidationError) as e:
+        load_highlights(ed)
+    assert any(m.startswith("001-first-thing 2.json") and "sync-conflict copy" in m for m in e.value.errors)

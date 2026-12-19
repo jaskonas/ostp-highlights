@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ edition.title }}{% endblock %} · {{ edition.year }} · {{ edition.label }}</title>
+<meta name="description" content="{{ edition.summary }}">
+<link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}static/css/site.css">
+</head>
+<body class="page-{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="site">
+<header class="hdr">
+  <a class="wm" href="{{ root or './' }}">Office of Science and Technology Policy<svg class="arc" viewBox="0 0 250 12" aria-hidden="true" focusable="false"><path d="M1 11 Q125 -9 249 11" fill="none" stroke="#C9A55A" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></a>
+  <nav class="nav" aria-label="Site">
+    <a href="{{ root or './' }}"{% if page == "home" %} aria-current="page"{% endif %}>All highlights</a>
+    <a href="{{ root }}top-ten/"{% if page == "top-ten" %} aria-current="page"{% endif %}>Top Ten</a>
+    <a href="{{ root }}about/"{% if page == "about" %} aria-current="page"{% endif %}>About</a>
+    <a class="pdf" href="{{ root }}{{ edition.pdf }}">Full report (PDF)</a>
+  </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="ftr">
+  <span class="ftr-wh">The White House</span>
+  <span class="ftr-r">{{ edition.report_title }} · {{ edition.published }}</span>
+</footer>
+</div>
+</body>
+</html>

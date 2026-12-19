@@ -49,3 +49,16 @@ def test_refuses_to_overwrite(ed_dir, capsys):
     assert f.read_bytes() == before
     assert main(["2025", "--editions-dir", str(ed_dir), "--force"]) == 0
     assert f.read_bytes() != before
+
+
+def test_force_overwrites_in_place_and_removes_stale_files(ed_dir):
+    import os
+    main(["2025", "--editions-dir", str(ed_dir)])
+    folder = ed_dir / "2025/highlights"
+    kept = folder / "001-unveiling-americas-ai-action-plan.json"
+    inode = os.stat(kept).st_ino
+    (folder / "999-stale-highlight.json").write_text("{}", "utf-8")
+    assert main(["2025", "--editions-dir", str(ed_dir), "--force"]) == 0
+    assert os.stat(kept).st_ino == inode          # rewritten in place, not deleted and recreated
+    assert not (folder / "999-stale-highlight.json").exists()
+    assert len(list(folder.glob("*.json"))) == 168

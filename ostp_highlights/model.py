@@ -147,7 +147,11 @@ def load_highlights(edition: Edition) -> list[Highlight]:
         name = path.name
         m = _FILE_RE.match(name)
         if not m:
-            errors.append(f"{name}: file name must be NNN-<slug>.json")
+            if re.search(r" \d+\.json$", name):
+                errors.append(f"{name}: looks like a sync-conflict copy (iCloud or Dropbox adds ' 2'); "
+                              "compare it with the original and delete one")
+            else:
+                errors.append(f"{name}: file name must be NNN-<slug>.json")
             continue
         order, slug = int(m.group(1)), m.group(2)
         if order in seen_orders:

@@ -348,9 +348,13 @@ def main(argv: list[str] | None = None) -> int:
     photos = read_photos(pdf)
     highlights = assemble(edition, raws, photos)
 
-    for f in existing:
-        f.unlink()
+    # Overwrite files in place and delete only the ones no longer produced: deleting and recreating
+    # every file makes iCloud and similar sync tools leave "name 2.json" conflict copies behind.
     write_highlights(edition, highlights)
+    keep = {f"{h.order:03d}-{h.slug}.json" for h in highlights}
+    for f in existing:
+        if f.name not in keep:
+            f.unlink()
     (edition.root / "photos").mkdir(exist_ok=True)
     for p, h in _photo_targets(edition, highlights, photos):
         (edition.root / f"photos/{h.slug}.jpg").write_bytes(p.data)
