@@ -54,6 +54,7 @@ def _render_site(edition: Edition, highlights: list[Highlight], out: Path) -> No
         _write(out / "highlights" / h.slug / "index.html",
                env.get_template("highlight.html").render(
                    **common, root="../../", page="highlight", h=h, prev_h=prev_h, next_h=next_h,
+                   page_url=f"{edition.url}highlights/{h.slug}/",
                    chapter=next(c for c, _ in groups if c.name == h.chapter)))
     ranked = sorted((h for h in highlights if h.top_ten_rank), key=lambda h: h.top_ten_rank)
     _write(out / "top-ten" / "index.html",

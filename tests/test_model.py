@@ -120,6 +120,9 @@ def _edition_with(tmp_path, data, raw=None):
     (lambda d: d["chapters"].append({"name": "Gamma", "color": "blue", "pattern": "solid"}),
      "same color and pattern"),
     (lambda d: d["chapters"][0].update({"color": "green"}), "unknown color 'green'"),
+    (lambda d: d.pop("url"), "missing key 'url'"),
+    (lambda d: d.update({"url": "http://example.org/x/"}), "url must start with https:// and end with /"),
+    (lambda d: d.update({"url": "https://example.org/x"}), "url must start with https:// and end with /"),
 ])
 def test_edition_json_problems_are_named(tmp_path, change, needle):
     import copy

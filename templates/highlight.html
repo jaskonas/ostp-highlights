@@ -1,6 +1,19 @@
 {% extends "base.html" %}
 {% from "_squares.html" import squares %}
 {% block title %}{{ h.title }}{% endblock %}
+{% block head %}{% set desc = h.text|first_sentence %}
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ page_url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{ edition.title }}">
+<meta property="og:title" content="{{ h.title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:image" content="{{ edition.url }}img/share/{{ h.slug }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ h.title }}">
+<meta name="twitter:card" content="summary_large_image">{% endblock %}
 {% block content %}
 <div class="hp">
   <article class="hl">

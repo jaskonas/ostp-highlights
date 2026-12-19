@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import quote
 
 import jinja2
 
@@ -51,4 +52,5 @@ def make_env() -> jinja2.Environment:
     env.filters["first_sentence"] = first_sentence
     env.filters["paragraphs"] = paragraphs
     env.filters["number_word"] = number_word
+    env.filters["urlquote"] = lambda s: quote(str(s), safe="")
     return env

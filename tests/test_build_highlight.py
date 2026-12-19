@@ -41,3 +41,37 @@ def test_top_ten_tag(make_edition, tmp_path):
 
 def test_links_resolve_after_highlights(site_2025):
     assert_links_resolve(site_2025)
+
+
+TRICKY = "Fish & Chips’ Return"
+
+
+def _tricky_page(make_edition, tmp_path):
+    ed = make_edition([{"year": 2025, "chapter": "Alpha", "subsection": "S", "title": TRICKY,
+                        "text": "First sentence here. Second one.", "photo": None, "top_ten_rank": None}])
+    out = build(2025, out_dir=tmp_path / "o", editions_dir=ed.root.parent)
+    return (out / "highlights/fish-and-chips-return/index.html").read_text("utf-8")
+
+
+def test_highlight_page_has_its_own_link_preview(make_edition, tmp_path):
+    html = _tricky_page(make_edition, tmp_path)
+    page = "https://example.org/highlights/highlights/fish-and-chips-return/"
+    assert f'<link rel="canonical" href="{page}">' in html
+    assert '<meta name="description" content="First sentence here.">' in html
+    assert html.count('name="description"') == 1
+    assert '<meta property="og:type" content="article">' in html
+    assert '<meta property="og:site_name" content="Test Highlights">' in html
+    assert '<meta property="og:title" content="Fish &amp; Chips’ Return">' in html
+    assert '<meta property="og:description" content="First sentence here.">' in html
+    assert f'<meta property="og:url" content="{page}">' in html
+    assert ('<meta property="og:image" content="https://example.org/highlights/img/share/'
+            'fish-and-chips-return.jpg">') in html
+    assert '<meta property="og:image:width" content="1200">' in html
+    assert '<meta property="og:image:height" content="630">' in html
+    assert '<meta property="og:image:alt" content="Fish &amp; Chips’ Return">' in html
+    assert '<meta name="twitter:card" content="summary_large_image">' in html
+
+
+def test_other_pages_keep_the_edition_description(site_2025):
+    html = (site_2025 / "index.html").read_text("utf-8")
+    assert 'og:title' not in html and html.count('name="description"') == 1

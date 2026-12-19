@@ -77,6 +77,7 @@ class Edition:
     summary: str
     chapters: tuple[Chapter, ...]
     photo_matches: dict[int, str]
+    url: str
     root: Path
 
 
@@ -92,7 +93,7 @@ def slugify(title: str) -> str:
 
 
 EDITION_KEYS = ("year", "title", "report_title", "label", "published", "pdf", "pages", "summary",
-                "chapters", "photo_matches")
+                "url", "chapters", "photo_matches")
 
 
 def load_edition(root: Path) -> Edition:
@@ -116,6 +117,9 @@ def load_edition(root: Path) -> Edition:
     for key in ("title", "report_title", "label", "published", "pdf", "summary"):
         if not isinstance(data[key], str):
             errs.append(f"edition.json: {key} must be text")
+    url = data["url"]
+    if not (isinstance(url, str) and url.startswith("https://") and url.endswith("/")):
+        errs.append("edition.json: url must start with https:// and end with / (the edition's web address)")
     chapters: list[Chapter] = []
     if not isinstance(data["chapters"], list) or not data["chapters"]:
         errs.append("edition.json: chapters must be a non-empty list")
@@ -154,7 +158,7 @@ def load_edition(root: Path) -> Edition:
     return Edition(
         year=data["year"], title=data["title"], report_title=data["report_title"], label=data["label"],
         published=data["published"], pdf=data["pdf"], pages=data["pages"], summary=data["summary"],
-        chapters=tuple(chapters), photo_matches=matches, root=root,
+        chapters=tuple(chapters), photo_matches=matches, url=data["url"], root=root,
     )
 
 

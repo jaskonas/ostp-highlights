@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ edition.title }}{% endblock %} · {{ edition.year }} · {{ edition.label }}</title>
-<meta name="description" content="{{ edition.summary }}">
+{% block head %}<meta name="description" content="{{ edition.summary }}">{% endblock %}
 <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ root }}static/css/site.css">
 </head>

@@ -16,6 +16,7 @@ MIN_EDITION = {
     "pdf": "report.pdf",
     "pages": 1,
     "summary": "A test edition.",
+    "url": "https://example.org/highlights/",
     "chapters": [
         {"name": "Alpha", "color": "blue", "pattern": "solid"},
         {"name": "Beta", "color": "red", "pattern": "hatch"},
