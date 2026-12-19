@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Top Ten{% endblock %}
 {% block content %}
-<h1 class="h1">Top Ten</h1>
+<section class="tt-hero">
+  <p class="kick">{{ edition.year }} · {{ edition.label }}</p>
+  <h1 class="h1">Top Ten</h1>
+  {% if ranked|length == 10 %}<p class="dek">Ten highlights from the {{ highlights|length }} in the report.</p>{% endif %}
+</section>
+{% if ranked %}
+<ol class="tt-list">
+  {% for h in ranked %}
+  {% set chapter = edition.chapters|selectattr("name", "equalto", h.chapter)|first %}
+  <li>
+    <a class="tt-row" href="{{ root }}highlights/{{ h.slug }}/">
+      <span class="tt-n">{{ h.top_ten_rank }}</span>
+      <span class="tt-main">
+        <span class="tt-k"><span class="sw c-{{ chapter.color }} {{ chapter.pattern }}" aria-hidden="true"></span>{{ h.chapter }} · {{ h.subsection }}</span>
+        <span class="tt-t">{{ h.title }}</span>
+        <span class="tt-x">{{ h.text|first_sentence }}</span>
+      </span>
+      {% if h.photo %}<img class="tt-img" src="{{ root }}img/full/{{ h.slug }}.jpg" alt="{{ h.title }}">{% else %}<span class="tt-img none" aria-hidden="true"></span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="tt-empty">No highlights have been ranked yet.</p>
+{% endif %}
 {% endblock %}

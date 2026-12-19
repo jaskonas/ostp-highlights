@@ -53,6 +53,9 @@ def build(year: int, out_dir: Path | None = None, editions_dir: Path = REPO_ROOT
     highlights = load_highlights(edition)          # raises ValidationError before anything is written
     if not (edition.root / edition.pdf).is_file():
         raise ValidationError([f"edition.json: report file not found: {edition.pdf}"])
+    ranks = sum(1 for h in highlights if h.top_ten_rank)
+    if ranks < 10:
+        print(f"Top Ten: {ranks} of 10 ranks set", file=sys.stderr)
     out = Path(out_dir) if out_dir is not None else REPO_ROOT / "site" / str(year)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=f".{out.name}-", dir=out.parent))
