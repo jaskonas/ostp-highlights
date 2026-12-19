@@ -12,8 +12,9 @@ Each highlight in the report is one JSON file, and a short Python build turns th
 Each year is a separate site. The 2025 edition is the January 2026 report *Trump Administration
 Science & Technology Highlights: Year One* (168 highlights in eight chapters).
 
-> **Not for publication yet.** The brand kit is a Draft/Deliberative document, and no host has
-> been chosen. `site/` is a local build only: it is not committed, and nothing here publishes it.
+> **Published** at https://www.jaskonas.com/ostp-highlights/ by GitHub Pages, on every push to
+> `main` (see [Publishing](#publishing)). The brand kit it follows is a Draft/Deliberative document.
+> `site/` itself is never committed.
 
 Design: `docs/superpowers/specs/2026-12-18-ostp-highlights-design.md` · Plan:
 `docs/superpowers/plans/2026-12-18-ostp-highlights-site.md` · Screenshots: `docs/screenshots/`.
@@ -45,6 +46,21 @@ folder listing instead of the page.
 `--out <folder>` builds somewhere else. The build only ever replaces a folder it made itself (each build
 holds a `.ostp-highlights-build` marker). It refuses a non-empty folder it didn't make, and it refuses
 the project, the editions and your home folder.
+
+## Publishing
+
+`.github/workflows/pages.yml` publishes the 2025 site with GitHub Pages. On every push to `main`, or
+a manual run from the repo's Actions tab, it installs the pinned packages, runs the tests, builds
+`site/2025/` and deploys it. If a test or the build fails, nothing is deployed and the last good site
+stays up; the failed run in the Actions tab lists the problems.
+
+- Address: https://www.jaskonas.com/ostp-highlights/. The custom domain comes from the
+  `jaskonas.github.io` site, which GitHub applies to every project site on the account;
+  https://jaskonas.github.io/ostp-highlights/ redirects there.
+- Editing online: change a highlight file in GitHub's editor and commit it to `main`. The site
+  updates a few minutes later.
+- A new year: the workflow builds only 2025. Publishing both years means building each into its own
+  folder (for example `site/all/2025/` and `site/all/2026/`) and uploading the parent.
 
 ## Tests
 
